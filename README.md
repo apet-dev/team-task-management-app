@@ -98,7 +98,7 @@ URL: http://localhost:8080/admin
 5) Set Clients
 - Select Clients
 - In the field Client type select OpenID Connect
-- Add Client ID "ttm_realm"
+- Add Client ID "team-task-client"
 - Click Next
 - Select Standard flow if not selected
 - Set Root URL http://localhost
