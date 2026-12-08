@@ -1,0 +1,150 @@
+
+@if (authenticated) {
+
+<main class="page">
+
+  <button (click)="logout()">Log out</button>
+
+  <header class="topbar">
+    <div>
+      <h2 class="eyebrow">TASK WORKSPACE</h2>
+      <p>Signed in as: <b>{{ username }}</b></p>
+      <h3>My tasks</h3>
+      <p class="subtitle">A clear view of what’s done and what’s next.</p>
+    </div>
+
+    <div class="task-count">
+      <span>{{ tasks.length }}</span>
+      <small>total tasks</small>
+    </div>
+  </header>
+
+  <button (click)="popupForm = true">New Task</button>
+
+  @if (popupForm) {
+    <div class="backdrop" (click)="createTaskForm = false">
+      <section
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-task-form"
+        (click)="$event.stopPropagation()">
+
+        <button class="close" aria-label="Close" (click)="cancelEdit()">
+          &times;
+        </button>
+
+        <form id="create-task-form" class="form-field" (ngSubmit)="saveTask()">
+
+          <input
+            name="title"
+            [(ngModel)]="activeForm.title"
+            placeholder="Title"
+            required
+          />
+
+          <input
+            name="description"
+            [(ngModel)]="activeForm.description"
+            placeholder="Description"
+            required
+          />
+
+          <select name="priority" [(ngModel)]="activeForm.priority">
+            <option value="LOW" selected>LOW</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HIGH">HIGH</option>
+          </select>
+
+          <input
+            name="deadline"
+            type="date"
+            [(ngModel)]="activeForm.deadline"
+            placeholder="Deadline"
+            required
+          />
+
+          <select name="status" [(ngModel)]="activeForm.status">
+            <option value="TODO" selected>TODO</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="BLOCKED">BLOCKED</option>
+            <option value="DONE">DONE</option>
+          </select>
+
+          <input
+            name="assignee"
+            [(ngModel)]="activeForm.assignee"
+            placeholder="Assignee"
+            required
+          />
+
+          <input
+            name="createdBy"
+            [(ngModel)]="activeForm.createdBy"
+            placeholder="Created By"
+            required
+          />
+
+          <div class="actions">
+            <button type="submit" [disabled]="!activeForm.title.trim()
+            || !activeForm.description?.trim()
+            || !activeForm.deadline
+            || !activeForm.assignee.trim()
+            || !activeForm.createdBy.trim()">
+              Save
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  }
+
+
+  @if (error) {
+  <div class="error-banner">{{ error }}</div>
+  }
+
+  @if (loading) {
+  <section class="empty-state">
+    <p>Loading your tasks…</p>
+  </section>
+  } @else if (tasks.length === 0) {
+  <section class="empty-state">
+    <div class="empty-icon">✓</div>
+    <h2>No tasks yet</h2>
+    <p>Your tasks will appear here when they’re available.</p>
+  </section>
+  } @else {
+  <section class="task-list">
+    @for (task of tasks; track task.id) {
+    <article class="task-card">
+      <div class="task-mark" [class.DONE]="task.status">
+        @if (task.status === 'DONE') { ✓ } @else { ○ }
+      </div>
+
+      <div class="task-info">
+        <h2 [class.TODO]="task.status">{{ task.title }}</h2>
+        <p>{{ task.status }}</p>
+        <p>{{ task.priority }}</p>
+        <p>Due: <span>{{ task.deadline }}</span></p>
+        <p>Assignee: <span>{{ task.assignee }}</span></p>
+        <p>Created By: <span>{{ task.createdBy }}</span></p>
+        <div class="actions">
+          <button type="button" class="secondary" (click)="editTask(task)">
+            Edit
+          </button>
+          <button type="button" class="danger" (click)="removeTask(task.id)">
+            Delete
+          </button>
+        </div>
+      </div>
+
+    </article>
+    }
+  </section>
+
+  }
+
+</main>
+
+}
