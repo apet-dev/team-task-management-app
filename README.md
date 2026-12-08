@@ -6,7 +6,7 @@
 
 # Comments
 ## NOTE
-- The initial backend implementation and the commits are available at: 
+- Unfortunately the initial backend implementation and the commits are available at: 
 ```bash
 https://github.com/apet-dev/team-task-manager-first.git
 ```
@@ -23,11 +23,11 @@ https://github.com/apet-dev/team-task-manager-frontend.git
 
 - Download the application from github repository: 
 ```bash
-https://github.com/apet-dev/team-task-manager.git
+https://github.com/apet-dev/team-task-management-app.git
 ```
 - Or clone with terminal: 
 ```bash
-git clone https://github.com/apet-dev/team-task-manager.git
+git clone https://github.com/apet-dev/team-task-management-app.git
 ```
 
 # Build & deploy with docker compose
@@ -89,11 +89,22 @@ URL: http://localhost:8080/admin
 
 4) Creating Users
 - Users are created inside a realm. First select your app’s realm "ttm_realm" from the upper-left realm menu, must—not be master then:
-- Open Users and click Create new user (or Add user, depending on the Keycloak version). 
-- Enter a username, leave the account enabled, and click Save. 
-- Open new user’s Credentials tab and set a password. 
-- Turn Temporary off if you don’t want them be forced to change it at first login. 
+- Open Users and click Create new user (or Add user, depending on the Keycloak version).
+- Click Credentials tab
+- Enter a username, leave the account enabled, and click Save.
+- Open new user’s Credentials tab and set a password.
+- Turn Temporary off if you don’t want them be forced to change it at first login.
 - Open Role mapping → Assign role, select assigner or assignee, and assign it.
+5) Set Clients
+- Select Clients
+- In the field Client type select OpenID Connect
+- Add Client ID "ttm_realm"
+- Click Next
+- Select Standard flow if not selected
+- Set Root URL http://localhost
+- Set Valid redirect URIs http://localhost/*
+- Click next
+- Click save
 
 # Task Manager application default page (Login page)
 
