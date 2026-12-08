@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: team-task-manager-service
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/ttm_realm
