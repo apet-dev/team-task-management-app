@@ -13,49 +13,49 @@ export class TaskService {
     constructor(private auth: AuthService) {}
 
     private async headers(json = false): Promise<HeadersInit> {
-    const token = await this.auth.accessToken();
+        const token = await this.auth.accessToken();
 
-    return {
-          Authorization: `Bearer ${token}`,
-          ...(json ? { 'Content-Type': 'application/json' } : {})
-    };
+        return {
+              Authorization: `Bearer ${token}`,
+              ...(json ? { 'Content-Type': 'application/json' } : {})
+        };
 
     }
 
     async getAll(): Promise<Task[]> {
-    const response = await fetch(this.apiUrl, {
-      headers: await this.headers()
-    });
-    if (!response.ok) throw new Error(`GET tasks failed: ${response.status}`);
-    return response.json();
+        const response = await fetch(this.apiUrl, {
+          headers: await this.headers()
+        });
+        if (!response.ok) throw new Error(`GET tasks failed: ${response.status}`);
+        return response.json();
     }
 
     async create(task: SaveTaskPayload): Promise<SaveTask> {
-    const response = await fetch(this.apiUrl, {
-      method: 'POST',
-      headers: await this.headers(true),
-      body: JSON.stringify(task)
-    });
-    if (!response.ok) throw new Error(`Create task failed: ${response.status}`);
-    return response.json();
+        const response = await fetch(this.apiUrl, {
+          method: 'POST',
+          headers: await this.headers(true),
+          body: JSON.stringify(task)
+        });
+        if (!response.ok) throw new Error(`Create task failed: ${response.status}`);
+        return response.json();
     }
 
     async update(id: string, task: SaveTaskPayload): Promise<SaveTask> {
-    const response = await fetch(`${this.apiUrl}/${id}`, {
-      method: 'PUT',
-      headers: await this.headers(true),
-      body: JSON.stringify(task)
-    });
-    if (!response.ok) throw new Error(`Update task failed: ${response.status}`);
-    return response.json();
+        const response = await fetch(`${this.apiUrl}/${id}`, {
+          method: 'PUT',
+          headers: await this.headers(true),
+          body: JSON.stringify(task)
+        });
+        if (!response.ok) throw new Error(`Update task failed: ${response.status}`);
+        return response.json();
     }
 
     async delete(id: string): Promise<void> {
-    const response = await fetch(`${this.apiUrl}/${id}`, {
-      method: 'DELETE',
-      headers: await this.headers()
-    });
-    if (!response.ok) throw new Error(`Delete task failed: ${response.status}`);
+        const response = await fetch(`${this.apiUrl}/${id}`, {
+          method: 'DELETE',
+          headers: await this.headers()
+        });
+        if (!response.ok) throw new Error(`Delete task failed: ${response.status}`);
     }
 
 }
