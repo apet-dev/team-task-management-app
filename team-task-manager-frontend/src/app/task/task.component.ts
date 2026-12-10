@@ -21,6 +21,7 @@ export class TaskComponent implements OnInit {
   private readonly taskService = inject(TaskService);
 
   username = '';
+  userRole = '';
   authenticated = false;
   tasks: Task[] = [];
   loading = false;
@@ -37,7 +38,15 @@ export class TaskComponent implements OnInit {
     if (this.auth.isAuthenticated()) {
       console.log('Authenticated:', this.auth.isAuthenticated());
       this.authenticated = true;
+      console.log('Authenticated - :', this.authenticated);
       this.username = this.auth.getUsername() ?? '';
+
+      const roles = this.auth.getClientRoles('team-task-client');
+      console.log('Client roles:', this.roles);
+      console.log('User role:', this.roles.includes('ASSIGNER') ? 'ASSIGNER'
+        : roles.includes('ASSIGNEE') ? 'ASSIGNEE'
+        : null);
+      this.userRole = this.roles;
       this.loadTasks();
     } else {
       this.continueToSignIn();

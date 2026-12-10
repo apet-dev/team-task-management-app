@@ -27,6 +27,44 @@ export class AuthService {
     return this.keycloak.tokenParsed?.['preferred_username'] as string | undefined;
   }
 
+  getClientRoles(clientId: string): string[] {
+    if (!this.keycloak.authenticated) return [];
+
+    const claims = this.keycloak.tokenParsed as {
+      resource_access?: Record<string, { roles?: string[] }>;
+    } | undefined;
+
+    return claims?.resource_access?.[clientId]?.roles ?? [];
+  }
+
+//   getRoles(): string[] {
+//     if (!this.keycloak.authenticated) return [];
+//     return this.keycloak.tokenParsed?.['realm_access']?.['roles'] ?? [];
+//   }
+//
+//   getUserRole(): 'ASSIGNER' | 'ASSIGNEE' | null {
+//     const roles = this.getRoles();
+//     if (roles.includes('ASSIGNER')) return 'ASSIGNER';
+//     if (roles.includes('ASSIGNEE')) return 'ASSIGNEE';
+//     return null;
+//   }
+
+//   getUserRole(): string[] {
+//     const roleAssigner = this.auth.getRoles().includes('ASSIGNER');
+//     const roleAssignee = this.auth.getRoles().includes('ASSIGNEE');
+//     if (roleAssigner) {
+//       return roleAssigner;
+//     } else {
+//       return roleAssignee;
+//     }
+//   }
+
+// this.keycloak.realmAccess?.roles ?? [];
+//   getUserRole(): string | undefined {
+//     if (!this.keycloak.authenticated) return undefined;
+//     return this.keycloak.tokenParsed?.['preferred_username'] as string | undefined;
+//   }
+
   async updateToken(): Promise<void> {
    if (!this.keycloak.authenticated) {
      return; // No signed-in session to refresh
