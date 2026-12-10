@@ -34,20 +34,16 @@ export class TaskComponent implements OnInit {
   activeForm: SaveTaskPayload = this.emptyForm();
 
   async ngOnInit(): Promise<void> {
+    console.log('ngOnInit start:');
     await this.auth.init();
-    if (this.auth.isAuthenticated()) {
-      console.log('Authenticated:', this.auth.isAuthenticated());
-      this.authenticated = true;
-      console.log('Authenticated - :', this.authenticated);
-      this.username = this.auth.getUsername() ?? '';
+    console.log('Authenticated before:', this.auth.isAuthenticated());
 
-      const roles = this.auth.getClientRoles('team-task-client');
-      console.log('Client roles:', this.roles);
-      console.log('User role:', this.roles.includes('ASSIGNER') ? 'ASSIGNER'
-        : roles.includes('ASSIGNEE') ? 'ASSIGNEE'
-        : null);
-      this.userRole = this.roles;
-      this.loadTasks();
+    if (this.auth.isAuthenticated()) {
+        console.log('Authenticated In:', this.auth.isAuthenticated());
+        this.authenticated = true;
+        this.username = this.auth.getUsername() ?? '';
+        this.userRole = this.auth.getUserRole() ?? '';
+        this.loadTasks();
     } else {
       this.continueToSignIn();
     }
