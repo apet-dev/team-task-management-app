@@ -7,7 +7,7 @@ import { SaveTask, SaveTaskPayload } from '../models/save-task';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
-//   private readonly http = inject(HttpClient);
+
   private readonly apiUrl = 'http://localhost:8081/api/v1/tasks';
 
   constructor(private auth: AuthService) {}
