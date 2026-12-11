@@ -26,9 +26,9 @@ import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
-@CrossOrigin(origins = "http://localhost")
+@CrossOrigin(origins = "${crossorigin.url}")
 @Controller
-@RequestMapping(path = "/api/v1/tasks")
+@RequestMapping(path = "${api.version}")
 @Validated
 @Tag(name = "Task", description = "Task catalog management")
 public class TaskController {

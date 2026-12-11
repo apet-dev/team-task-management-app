@@ -9,3 +9,10 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8080/realms/ttm_realm
+
+api:
+  version: /api/v1/tasks
+
+crossorigin:
+  url: http://localhost
+
