@@ -9,4 +9,5 @@ import java.util.UUID;
 
 public interface TaskJpaSpringDataRepository extends JpaRepository<TaskJpaEntity, UUID> {
     Optional<TaskJpaEntity> findByStatus(String status, int page, int size);
+    Optional<TaskJpaEntity> findByAssignee(String assignee, int page, int size);
 }

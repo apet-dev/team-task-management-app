@@ -37,6 +37,11 @@ public class TaskRepositoryAdapter implements TaskRepository {
     }
 
     @Override
+    public Optional<Task> findByAssignee(String assignee, int page, int size) {
+        return jpaRepository.findByAssignee(assignee, page, size).map(mapper::toDomain);
+    }
+
+    @Override
     public Optional<Task> findByStatus(String status, int page, int size) {
         return jpaRepository.findByStatus(status, page, size).map(mapper::toDomain);
     }

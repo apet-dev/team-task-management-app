@@ -10,7 +10,7 @@ import java.util.UUID;
 public interface TaskApplicationService {
 
    TaskDTO getTask(UUID id);
-//   List<TaskDTO> findByAssignee(String assignee);
+   List<TaskDTO> findByAssignee(String assignee, int page, int size));
    List<TaskDTO> listTasks(int page, int size);
    TaskDTO createTask(CreateTaskDTO createTaskDTO);
    TaskDTO updateTask(UpdateTaskDTO updateTaskDTO);
