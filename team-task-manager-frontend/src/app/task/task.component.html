@@ -8,7 +8,7 @@
   <header class="topbar">
     <div>
       <h2 class="eyebrow">TASK WORKSPACE</h2>
-      <p>Signed in as: <b>{{ username }}</b> Role: <b>{{ userRole}}</b></p>
+      <p>Signed in as: <b>{{ username }}</b> Role: <b>{{ userRole }}</b></p>
       <h3>My tasks</h3>
       <p class="subtitle">A clear view of what’s done and what’s next.</p>
     </div>
@@ -19,7 +19,9 @@
     </div>
   </header>
 
-  <button (click)="popupForm = true">New Task</button>
+  @if (userRole === 'ASSIGNER') {
+    <button (click)="popupForm = true">New Task</button>
+  }
 
   @if (popupForm) {
     <div class="backdrop" (click)="createTaskForm = false">
@@ -36,64 +38,83 @@
 
         <form id="create-task-form" class="form-field" (ngSubmit)="saveTask()">
 
-          <input
-            name="title"
-            [(ngModel)]="activeForm.title"
-            placeholder="Title"
-            required
-          />
+          @if (userRole === 'ASSIGNER') {
+            <input
+              name="title"
+              [(ngModel)]="activeForm.title"
+              placeholder="Title"
+              required
+            />
 
-          <input
-            name="description"
-            [(ngModel)]="activeForm.description"
-            placeholder="Description"
-            required
-          />
+            <input
+              name="description"
+              [(ngModel)]="activeForm.description"
+              placeholder="Description"
+              required
+            />
 
-          <select name="priority" [(ngModel)]="activeForm.priority">
-            <option value="LOW" selected>LOW</option>
-            <option value="MEDIUM">MEDIUM</option>
-            <option value="HIGH">HIGH</option>
-          </select>
+            <select name="priority" [(ngModel)]="activeForm.priority">
+              <option value="LOW" selected>LOW</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="HIGH">HIGH</option>
+            </select>
 
-          <input
-            name="deadline"
-            type="date"
-            [(ngModel)]="activeForm.deadline"
-            placeholder="Deadline"
-            required
-          />
+            <input
+              name="deadline"
+              type="date"
+              [(ngModel)]="activeForm.deadline"
+              placeholder="Deadline"
+              required
+            />
 
-          <select name="status" [(ngModel)]="activeForm.status">
-            <option value="TODO" selected>TODO</option>
-            <option value="IN_PROGRESS">IN_PROGRESS</option>
-            <option value="BLOCKED">BLOCKED</option>
-            <option value="DONE">DONE</option>
-          </select>
+            <select name="status" [(ngModel)]="activeForm.status">
+              <option value="TODO" selected>TODO</option>
+              <option value="IN_PROGRESS">IN_PROGRESS</option>
+              <option value="BLOCKED">BLOCKED</option>
+              <option value="DONE">DONE</option>
+            </select>
 
-          <input
-            name="assignee"
-            [(ngModel)]="activeForm.assignee"
-            placeholder="Assignee"
-            required
-          />
+            <input
+              name="assignee"
+              [(ngModel)]="activeForm.assignee"
+              placeholder="Assignee"
+              required
+            />
 
-          <input
-            name="createdBy"
-            [(ngModel)]="activeForm.createdBy"
-            placeholder="Created By"
-            required
-          />
+            <input
+              name="createdBy"
+              [(ngModel)]="activeForm.createdBy"
+              placeholder="Created By"
+              required
+            />
 
-          <div class="actions">
-            <button type="submit" [disabled]="!activeForm.title.trim()
-            || !activeForm.description?.trim()
-            || !activeForm.deadline
-            || !activeForm.assignee.trim()
-            || !activeForm.createdBy.trim()">
-              Save
-            </button>
-          </div>
+            <div class="actions">
+              <button type="submit" [disabled]="!activeForm.title.trim()
+              || !activeForm.description?.trim()
+              || !activeForm.deadline
+              || !activeForm.assignee.trim()
+              || !activeForm.createdBy.trim()">
+                Save
+              </button>
+            </div>
+          }
+
+          @if (userRole === 'ASSIGNEE') {
+
+            <select name="status" [(ngModel)]="activeForm.status">
+              <option value="TODO" selected>TODO</option>
+              <option value="IN_PROGRESS">IN_PROGRESS</option>
+              <option value="BLOCKED">BLOCKED</option>
+              <option value="DONE">DONE</option>
+            </select>
+
+            <div class="actions">
+              <button type="submit" [disabled]="!activeForm.status">
+                Save
+              </button>
+            </div>
+          }
+
         </form>
       </section>
     </div>
@@ -130,14 +151,18 @@
         <p>Assignee: <span>{{ task.assignee }}</span></p>
         <p>Created By: <span>{{ task.createdBy }}</span></p>
         <p>Created Date: <span>{{ task.createdAt }}</span></p>
+
         <div class="actions">
           <button type="button" class="secondary" (click)="editTask(task)">
             Edit
           </button>
-          <button type="button" class="danger" (click)="removeTask(task.id)">
-            Delete
-          </button>
+          @if (userRole === 'ASSIGNER') {
+            <button type="button" class="danger" (click)="removeTask(task.id)">
+              Delete
+            </button>
+          }
         </div>
+
       </div>
 
     </article>
