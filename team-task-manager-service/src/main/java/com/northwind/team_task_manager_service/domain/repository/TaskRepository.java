@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface TaskRepository {
     List<Task> findAll(int page, int size);
     Optional<Task> findById(TaskId tasId);
-    Optional<Task> findByAssignee(String name, int page, int size);
+    List<Task> findByAssignee(String name, int page, int size);
     Task save(Task task);
     Optional<Task> findByStatus(String status, int page, int size);
     long count();
