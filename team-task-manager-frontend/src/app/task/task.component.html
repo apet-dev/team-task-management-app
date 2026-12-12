@@ -81,19 +81,11 @@
               required
             />
 
-            <input
-              name="createdBy"
-              [(ngModel)]="username"
-              placeholder="Created By"
-              required
-            />
-
             <div class="actions">
               <button type="submit" [disabled]="!activeForm.title.trim()
               || !activeForm.description?.trim()
               || !activeForm.deadline
-              || !activeForm.assignee.trim()
-              || !activeForm.createdBy.trim()">
+              || !activeForm.assignee.trim()">
                 Save
               </button>
             </div>
