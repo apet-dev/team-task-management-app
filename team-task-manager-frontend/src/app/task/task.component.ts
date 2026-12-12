@@ -81,7 +81,7 @@ export class TaskComponent implements OnInit {
     deadline: this.activeForm.deadline  ? `${this.activeForm.deadline}T23:59:59.000001Z` : '',
     status: this.activeForm.status,
     assignee: this.activeForm.assignee.trim(),
-    createdBy: this.activeForm.createdBy.trim(),
+    createdBy: this.username,
     };
 
     if (this.editingId) {
@@ -106,7 +106,7 @@ export class TaskComponent implements OnInit {
       deadline: task.deadline.slice(0, 10),
       status: task.status,
       assignee: task.assignee,
-      createdBy: task.createdBy,
+      createdBy: this.username,
     };
    this.submitted = true;
   }
