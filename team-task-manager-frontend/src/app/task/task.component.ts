@@ -43,7 +43,12 @@ export class TaskComponent implements OnInit {
         this.authenticated = true;
         this.username = this.auth.getUsername() ?? '';
         this.userRole = this.auth.getUserRole() ?? '';
-        this.loadTasks();
+        if (this.userRole === 'ASSIGNER'){
+            this.loadTasks();
+        }
+        if (this.userRole === 'ASSIGNEE') {
+            this.loadAssigneeTasks(this.username);
+        }
     } else {
       this.continueToSignIn();
     }
@@ -62,6 +67,15 @@ export class TaskComponent implements OnInit {
     this.tasks = await this.taskService.getAll();
     this.loading = false;
   }
+
+    async loadAssigneeTasks(userName: string) {
+      console.log('loadAssigneeTasks:');
+      this.loading = true;
+      this.error = '';
+      this.submitted = false;
+      this.tasks = await this.taskService.getAssigneeTasks(userName);
+      this.loading = false;
+    }
 
   async saveTask(): Promise<void> {
     console.log('saveTask:');

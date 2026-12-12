@@ -9,6 +9,7 @@ import { SaveTask, SaveTaskPayload } from '../models/save-task';
 export class TaskService {
 
     private readonly apiUrl = 'http://localhost:8081/api/v1/tasks';
+    private readonly apiAssigneeUrl = 'http://localhost:8081/api/v1/tasks/assignee';
 
     constructor(private auth: AuthService) {}
 
@@ -24,6 +25,14 @@ export class TaskService {
 
     async getAll(): Promise<Task[]> {
         const response = await fetch(this.apiUrl, {
+          headers: await this.headers()
+        });
+        if (!response.ok) throw new Error(`GET tasks failed: ${response.status}`);
+        return response.json();
+    }
+
+    async getAssigneeTasks(userName: string): Promise<Task[]> {
+        const response = await fetch(`${this.apiAssigneeUrl}/${userName}`, {
           headers: await this.headers()
         });
         if (!response.ok) throw new Error(`GET tasks failed: ${response.status}`);
