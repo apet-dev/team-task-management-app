@@ -37,21 +37,16 @@ export class TaskComponent implements OnInit {
     console.log('ngOnInit start:');
     await this.auth.init();
     console.log('Authenticated before:', this.auth.isAuthenticated());
-
     if (this.auth.isAuthenticated()) {
         console.log('Authenticated In:', this.auth.isAuthenticated());
         this.authenticated = true;
         this.username = this.auth.getUsername() ?? '';
         this.userRole = this.auth.getUserRole() ?? '';
-        if (this.userRole === 'ASSIGNER'){
-            this.loadTasks();
-        }
-        if (this.userRole === 'ASSIGNEE') {
-            this.loadAssigneeTasks(this.username);
-        }
+        this.loadTasks();
     } else {
       this.continueToSignIn();
     }
+
   }
 
   continueToSignIn(): void {
@@ -62,20 +57,18 @@ export class TaskComponent implements OnInit {
   async loadTasks() {
     console.log('loadTasks:');
     this.loading = true;
+
+    if (this.userRole === 'ASSIGNER'){
+        this.tasks = await this.taskService.getAll();
+    }
+    if (this.userRole === 'ASSIGNEE') {
+        this.tasks = await this.taskService.getAssigneeTasks(this.username);
+    }
+
     this.error = '';
     this.submitted = false;
-    this.tasks = await this.taskService.getAll();
     this.loading = false;
   }
-
-    async loadAssigneeTasks(userName: string) {
-      console.log('loadAssigneeTasks:');
-      this.loading = true;
-      this.error = '';
-      this.submitted = false;
-      this.tasks = await this.taskService.getAssigneeTasks(userName);
-      this.loading = false;
-    }
 
   async saveTask(): Promise<void> {
     console.log('saveTask:');
