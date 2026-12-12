@@ -37,8 +37,10 @@ public class TaskRepositoryAdapter implements TaskRepository {
     }
 
     @Override
-    public Optional<Task> findByAssignee(String assignee, int page, int size) {
-        return jpaRepository.findByAssignee(assignee, page, size).map(mapper::toDomain);
+    public List<Task> findByAssignee(String assignee, int page, int size) {
+        Page<TaskJpaEntity> result = jpaRepository.findByAssignee(assignee,
+                PageRequest.of(page, size, Sort.by("createdAt").descending()));
+        return result.map(mapper::toDomain).getContent();
     }
 
     @Override
