@@ -32,11 +32,11 @@ public class TaskApplicationServiceImpl implements TaskApplicationService {
         return taskDtoMapper.toDto(loadTask(TaskId.of(taskId)));
     }
 
-//    @Override
-//    @Transactional(readOnly = true)
-//    public List<TaskDTO> findByAssignee(String assignee) {
-//        return taskRepository.findByAssignee(productId).stream().map(taskDtoMapper::toDto).toList();
-//    }
+    @Override
+    @Transactional(readOnly = true)
+    public List<TaskDTO> findByAssignee(String assignee, int page, int size) {
+        return taskRepository.findByAssignee(assignee, page, size).stream().map(taskDtoMapper::toDto).toList();
+    }
 
     @Override
     @Transactional(readOnly = true)

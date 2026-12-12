@@ -68,13 +68,15 @@ public class TaskController {
         return ResponseEntity.ok(results.stream().map(webMapper::toResponse).toList());
     }
 
-//    @GetMapping("/assignee/{name}")
-//    @Operation(summary = "List tasks by Assignee")
-//    public ResponseEntity<List<TaskResponse>> listTasksByAssignee(
-//            @PathVariable String name) {
-//        List<TaskDTO> results = taskApplicationService.findByAssignee(name);
-//        return ResponseEntity.ok(results.stream().map(webMapper::toResponse).toList());
-//    }
+    @GetMapping("/assignee/{name}")
+    @Operation(summary = "List tasks by Assignee")
+    public ResponseEntity<List<TaskResponse>> listTasksByAssignee(
+            @PathVariable String name,
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "20") @Min(1) int size) {
+        List<TaskDTO> results = taskApplicationService.findByAssignee(name, page, size);
+        return ResponseEntity.ok(results.stream().map(webMapper::toResponse).toList());
+    }
 
     @PutMapping("/{id}")
     @Operation(summary = "Update task details")
