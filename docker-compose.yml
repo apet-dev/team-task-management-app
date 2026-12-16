@@ -55,8 +55,8 @@ services:
     ports:
       - "80:4200"
     environment:
-      # Frontend environment variables
-      API_URL: http://localhost:8081/api/v1/tasks
+      # Frontend environment variables accessing backend api
+#      API_URL: http://localhost:8081/api/v1/tasks
       # Keycloak/Auth configuration placeholders
       KEYCLOAK_URL: http://keycloak:8080/realms/ttm_realm
     depends_on:
